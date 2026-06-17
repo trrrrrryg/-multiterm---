@@ -1,0 +1,375 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 1280px;
+  min-height: 640px;
+  overflow: hidden;
+  background: var(--app-bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+:root,
+[data-theme='light'] {
+  --app-bg: #f3faef;
+  --stage-bg: radial-gradient(circle at top left, #dff1d8 0, #f8fbf5 34%, #eef7e9 100%);
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #ffffff;
+  --surface-soft: #fbfdf8;
+  --surface-hover: #f3faef;
+  --surface-active: #e9f6e3;
+  --border: rgba(134, 173, 115, 0.62);
+  --border-soft: rgba(134, 173, 115, 0.42);
+  --border-strong: #6f9f5c;
+  --text: #3b2a1d;
+  --text-muted: #705a45;
+  --text-soft: #8a765e;
+  --text-accent: #5e7f4f;
+  --accent: #86ad73;
+  --accent-soft: #e9f6e3;
+  --control-bg: #ffffff;
+  --shadow-green: rgba(123, 164, 111, 0.16);
+  --overlay: rgba(31, 22, 15, 0.35);
+}
+
+[data-theme='dark'] {
+  --app-bg: #050505;
+  --stage-bg: radial-gradient(circle at top left, #171717 0, #0b0b0b 42%, #000000 100%);
+  --surface: rgba(18, 18, 18, 0.9);
+  --surface-solid: #111111;
+  --surface-soft: #151515;
+  --surface-hover: #202020;
+  --surface-active: #172415;
+  --border: rgba(169, 213, 143, 0.34);
+  --border-soft: rgba(169, 213, 143, 0.22);
+  --border-strong: #a9d58f;
+  --text: #f4f4f4;
+  --text-muted: #c8c8c8;
+  --text-soft: #9a9a9a;
+  --text-accent: #c8e7b7;
+  --accent: #a9d58f;
+  --accent-soft: rgba(169, 213, 143, 0.14);
+  --control-bg: #0d0d0d;
+  --shadow-green: rgba(0, 0, 0, 0.45);
+  --overlay: rgba(0, 0, 0, 0.68);
+}
+
+.theme-shell {
+  background: var(--app-bg);
+  color: var(--text);
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.theme-stage {
+  background: var(--stage-bg);
+  transition: background 180ms ease;
+}
+
+.theme-surface {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 42%, transparent), 0 12px 30px var(--shadow-green);
+}
+
+.theme-card {
+  border-color: var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 32%, transparent), 0 8px 20px var(--shadow-green);
+}
+
+.theme-native-menu {
+  border-color: var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 46%, transparent), 0 1px 0 var(--shadow-green);
+}
+
+.theme-menu-popup {
+  border-color: var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+}
+
+.menu-root-button {
+  color: var(--text-muted);
+  border-radius: 0.35rem;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.menu-root-button:hover,
+.group:focus-within > .menu-root-button {
+  background: var(--surface-active);
+  color: var(--text);
+}
+
+.menu-item-button {
+  color: var(--text-muted);
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.menu-item-button:hover,
+.menu-item-button:focus {
+  background: var(--surface-active);
+  color: var(--text);
+  outline: none;
+}
+
+.theme-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.theme-active {
+  border-color: var(--border-strong);
+  background: var(--surface-active);
+}
+
+.theme-border {
+  border-color: var(--border);
+}
+
+.theme-text {
+  color: var(--text);
+}
+
+.theme-muted {
+  color: var(--text-muted);
+}
+
+.theme-soft {
+  color: var(--text-soft);
+}
+
+.theme-accent {
+  color: var(--text-accent);
+}
+
+.theme-dialog {
+  background: var(--surface-solid);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.theme-overlay {
+  background: var(--overlay);
+}
+
+.cjk-font {
+  font-family: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.btn-primary {
+  @apply inline-flex items-center gap-1.5 rounded-xl bg-[#86ad73] px-3 py-1.5 text-sm font-bold text-white shadow-sm shadow-[#7ba46f]/30 transition hover:bg-[#789f66] disabled:hover:bg-[#86ad73];
+}
+
+.btn-secondary {
+  @apply inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-sm font-bold shadow-sm transition;
+  border-color: var(--border-soft);
+  background: var(--control-bg);
+  color: var(--text-muted);
+  box-shadow: 0 1px 2px var(--shadow-green);
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.icon-btn {
+  @apply inline-flex h-7 w-7 items-center justify-center rounded-lg transition;
+  color: var(--text-soft);
+}
+
+.icon-btn:hover {
+  background: var(--surface-active);
+  color: var(--text);
+}
+
+.input {
+  @apply w-full rounded-xl border px-3 py-2 text-sm outline-none transition;
+  border-color: var(--border);
+  background: var(--control-bg);
+  color: var(--text);
+}
+
+.input::placeholder {
+  color: var(--text-soft);
+}
+
+.input:focus {
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.xterm {
+  height: 100%;
+  padding-right: 2px;
+}
+
+.xterm-screen {
+  height: 100%;
+}
+
+.terminal-shell .xterm-accessibility,
+.terminal-shell .xterm-message,
+.terminal-shell .xterm-accessibility-tree {
+  display: none !important;
+  visibility: hidden !important;
+  color: transparent !important;
+  pointer-events: none !important;
+}
+
+.terminal-shell .xterm-accessibility-tree,
+.terminal-shell .xterm-accessibility-tree * {
+  position: absolute !important;
+  left: -9999px !important;
+  top: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  color: transparent !important;
+}
+
+.terminal-shell .xterm-viewport {
+  border-radius: 0.75rem;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: thin;
+  scrollbar-color: #a9d58f transparent;
+  background: #050505 !important;
+}
+
+.terminal-shell .xterm-viewport::-webkit-scrollbar,
+.simple-scrollbar::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.terminal-shell .xterm-viewport::-webkit-scrollbar-track,
+.simple-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.terminal-shell .xterm-viewport::-webkit-scrollbar-thumb {
+  min-height: 36px;
+  border-radius: 999px;
+  background: #a9d58f;
+}
+
+.terminal-shell .xterm-viewport::-webkit-scrollbar-thumb:hover {
+  background: #c8e7b7;
+}
+
+.simple-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #b8d8aa transparent;
+}
+
+.simple-scrollbar::-webkit-scrollbar-thumb {
+  min-height: 28px;
+  border-radius: 999px;
+  background: #b8d8aa;
+}
+
+.simple-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #93bb80;
+}
+
+[data-panel-resize-handle-enabled] {
+  position: relative;
+}
+
+[data-panel-resize-handle-enabled]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(134, 173, 115, 0.55);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+[data-panel-resize-handle-enabled]:hover::after {
+  opacity: 1;
+}
+
+[data-bg] .theme-shell {
+  background: transparent;
+}
+
+[data-bg] .theme-stage {
+  background: transparent;
+}
+
+[data-bg] .theme-native-menu {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+[data-bg] .theme-surface {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+[data-bg] .theme-card {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+[data-bg] .theme-active {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+[data-bg] .theme-menu-popup {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+[data-bg] .theme-dialog {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+[data-bg] .input,
+[data-bg] .btn-secondary {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+[data-theme='dark'][data-bg] .theme-native-menu {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+[data-theme='dark'][data-bg] .theme-surface {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dark'][data-bg] .theme-card {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='dark'][data-bg] .theme-active {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dark'][data-bg] .theme-menu-popup {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+[data-theme='dark'][data-bg] .theme-dialog {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+[data-theme='dark'][data-bg] .input,
+[data-theme='dark'][data-bg] .btn-secondary {
+  background: rgba(0, 0, 0, 0.4);
+}
+
